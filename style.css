@@ -1,6 +1,7 @@
 html {
     font-size: 62.5%;
     box-sizing: border-box;
+    scroll-behavior: smooth;
 }
 
 *,
@@ -11,75 +12,138 @@ html {
     box-sizing: inherit;
 }
 
+body {
+    font-family: 'Share Tech Mono', monospace; /* A futuristic font */
+    background: linear-gradient(135deg, #1a0330, #0d011a); /* Deep space gradient */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    overflow: hidden; /* Hide scrollbars for a cleaner look */
+}
+
 .calculator {
-    border: 1px solid #ccc;
-    border-radius: 5px;
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    width: 400px;
+    border: 2px solid #5a008a; /* Glowing border */
+    border-radius: 15px;
+    background: rgba(0, 0, 0, 0.7); /* Translucent dark background */
+    box-shadow: 0 0 40px rgba(90, 0, 138, 0.7), inset 0 0 20px rgba(90, 0, 138, 0.3); /* Intense glow */
+    width: 320px; /* Slightly more compact */
+    padding: 20px;
+    position: relative;
+    z-index: 10;
+    animation: glow-pulse 5s infinite alternate; /* Subtle breathing glow */
+}
+
+@keyframes glow-pulse {
+    0% { box-shadow: 0 0 30px rgba(90, 0, 138, 0.7), inset 0 0 15px rgba(90, 0, 138, 0.3); }
+    100% { box-shadow: 0 0 50px rgba(90, 0, 138, 1), inset 0 0 25px rgba(90, 0, 138, 0.5); }
 }
 
 .calculator-screen {
     width: 100%;
-    font-size: 5rem;
-    height: 80px;
+    font-size: 3.8rem; /* Slightly smaller for readability */
+    height: 70px; /* Tighter screen */
     border: none;
-    background-color: #252525;
-    color: #fff;
+    background-color: #0d011a; /* Darker screen */
+    color: #00ffcc; /* Bright, futuristic display text */
     text-align: right;
-    padding-right: 20px;
-    padding-left: 10px;
+    padding: 15px 20px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    box-shadow: inset 0 0 15px rgba(0, 255, 204, 0.4);
+    transition: all 0.2s ease-in-out;
 }
 
-button {
-    height: 60px;
-    background-color: #fff;
-    border-radius: 3px;
-    border: 1px solid #c4c4c4;
-    background-color: transparent;
-    font-size: 2.5rem;
-    color: #333;
-    background-image: linear-gradient(to bottom, transparent, transparent 50%, rgba(0,0,0,.04));
-    box-shadow: inset 0 0 0 1px rgba(255,255,255,.05), inset 0 1px 0 0 rgba(255,255,255,.45), inset 0 -1px 0 0 rgba(255,255,255,.15), 0 1px 0 0 rgba(255,255,255,.15);
-    text-shadow: 0 1px rgba(255,255,255,.4);
-}
-
-button:hover {
-    background-color: #eaeaea;
-}
-
-.operator {
-    color: #337cac;
-}
-
-.clear {
-    background-color: #f05959;
-    border-color: #b03535;
-    color: #fff;
-}
-
-.clear:hover {
-    background-color: #f17373;
-}
-
-.equal-sign {
-    background-color: #2e86c0;
-    border-color: #337cac;
-    color: #fff;
-    grid-area: 2 / 4 / 6 / 5;
-    height: 100%;
-}
-
-.equal-sign:hover {
-    background-color: #4e9ed4;
+.calculator-screen:focus {
+    outline: none;
+    box-shadow: inset 0 0 25px rgba(0, 255, 204, 0.7);
 }
 
 .calculator-keys {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    grid-gap: 20px;
-    padding: 20px;
+    grid-gap: 15px;
 }
 
+button {
+    height: 65px; /* Taller buttons */
+    background: linear-gradient(135deg, #2e004a, #1a0330); /* Button gradient */
+    border: 1px solid #5a008a; /* Button border */
+    border-radius: 10px;
+    font-size: 2.2rem;
+    color: #00ffcc; /* Button text color */
+    cursor: pointer;
+    outline: none;
+    transition: all 0.2s ease-in-out; /* Smooth transitions */
+    box-shadow: 0 0 10px rgba(90, 0, 138, 0.4);
+}
+
+button:hover {
+    background: linear-gradient(135deg, #4a007a, #2e004a); /* Darker hover */
+    transform: translateY(-2px);
+    box-shadow: 0 0 15px rgba(90, 0, 138, 0.8), 0 5px 10px rgba(0,0,0,0.5);
+    color: #66ffe6; /* Brighter text on hover */
+}
+
+button:active {
+    transform: translateY(1px); /* Push effect */
+    box-shadow: 0 0 5px rgba(90, 0, 138, 0.6), 0 2px 5px rgba(0,0,0,0.3);
+    background: linear-gradient(135deg, #2e004a, #4a007a); /* Inverted gradient on active */
+}
+
+.operator {
+    background: linear-gradient(135deg, #004d40, #00261a); /* Operator specific color */
+    border-color: #00b386; /* Operator border */
+    color: #00e6ac; /* Operator text */
+    box-shadow: 0 0 10px rgba(0, 179, 134, 0.5);
+}
+
+.operator:hover {
+    background: linear-gradient(135deg, #006652, #004d40); /* Operator hover */
+    box-shadow: 0 0 15px rgba(0, 179, 134, 0.9);
+    color: #33ffcc;
+}
+
+.clear {
+    background: linear-gradient(135deg, #5c0000, #330000); /* Clear button color */
+    border-color: #cc0000; /* Clear button border */
+    color: #ff3333; /* Clear button text */
+    box-shadow: 0 0 10px rgba(204, 0, 0, 0.5);
+}
+
+.clear:hover {
+    background: linear-gradient(135deg, #8a0000, #5c0000); /* Clear button hover */
+    box-shadow: 0 0 15px rgba(204, 0, 0, 0.9);
+    color: #ff6666;
+}
+
+.equal-sign {
+    grid-area: 2 / 4 / 6 / 5;
+    height: 100%;
+    background: linear-gradient(135deg, #000080, #00004d); /* Equal sign color */
+    border-color: #0000ff; /* Equal sign border */
+    color: #66a3ff; /* Equal sign text */
+    box-shadow: 0 0 15px rgba(0, 0, 255, 0.7);
+}
+
+.equal-sign:hover {
+    background: linear-gradient(135deg, #0000b3, #000080); /* Equal sign hover */
+    box-shadow: 0 0 20px rgba(0, 0, 255, 1);
+    color: #99c2ff;
+}
+
+/* Basic animation for numbers/operators on display */
+.flash-text {
+    animation: flash 0.1s ease-in-out;
+}
+
+@keyframes flash {
+    0% { opacity: 0.5; transform: scale(0.9); }
+    100% { opacity: 1; transform: scale(1); }
+}
+
+/* Add a subtle background particle effect - requires HTML/JS */
+/* For now, just a comment. If we implement, we'll add the necessary HTML/JS */
+
+/* Import a futuristic font from Google Fonts - need to add to HTML head */
+/* @import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap'); */

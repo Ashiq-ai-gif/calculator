@@ -68,6 +68,10 @@ function resetCalculator() {
 function updateDisplay() {
     const display = document.querySelector('.calculator-screen');
     display.value = calculator.displayValue;
+    display.classList.add('flash-text');
+    setTimeout(() => {
+        display.classList.remove('flash-text');
+    }, 100); // Remove the class after a short flash
 }
 
 updateDisplay();
